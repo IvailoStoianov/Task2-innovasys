@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Task2.Core.ViewModels"
+             x:Class="Task2.Core.Views.EditUserPage"
+             Title="Edit User">
+    
+    <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
+            <Label Text="User Details" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+            
+            <VerticalStackLayout>
+                <Label Text="Name" TextColor="Gray"/>
+                <Entry Text="{Binding User.Name}" Placeholder="Enter Name" />
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout>
+                <Label Text="Username" TextColor="Gray"/>
+                <Entry Text="{Binding User.Username}" Placeholder="Enter Username" />
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout>
+                <Label Text="Email" TextColor="Gray"/>
+                <Entry Text="{Binding User.Email}" Placeholder="Enter Email" Keyboard="Email" />
+            </VerticalStackLayout>
+            
+            <VerticalStackLayout>
+                <Label Text="Phone" TextColor="Gray"/>
+                <Entry Text="{Binding User.Phone}" Placeholder="Enter Phone" Keyboard="Telephone" />
+            </VerticalStackLayout>
+            
+            <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                <Label Text="Is Active" VerticalOptions="Center" FontSize="16"/>
+                <Switch IsToggled="{Binding User.IsActive}" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            
+            <Button Text="Save" Command="{Binding SaveCommand}" Margin="0,20,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+

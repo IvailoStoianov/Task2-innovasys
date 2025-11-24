@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Task2.Core.ViewModels"
+             xmlns:model="clr-namespace:Task2.Core.Models"
+             x:Class="Task2.Core.Views.UsersPage"
+             Title="Users">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add User" Command="{Binding AddUserCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+        <CollectionView ItemsSource="{Binding Users}"
+                        SelectionMode="None"
+                        Margin="5">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="model:User">
+                    <Border Margin="5" Padding="10" Stroke="Gray" StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="5"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:UsersViewModel}}, Path=EditUserCommand}"
+                                                  CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding Username, StringFormat='@{0}'}" TextColor="Gray" />
+                            <Label Text="{Binding Email}" FontSize="12" />
+                            <Label Text="{Binding Phone}" FontSize="12" />
+                            <HorizontalStackLayout Spacing="5">
+                                <Label Text="Active:" FontSize="12" FontAttributes="Bold"/>
+                                <Label Text="{Binding IsActive}" FontSize="12" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        
+        <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                           IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center" 
+                           VerticalOptions="Center"
+                           Color="{StaticResource Primary}"/>
+    </Grid>
+</ContentPage>
+
